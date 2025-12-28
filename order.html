@@ -1,0 +1,79 @@
+<!-- order.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order | JagdambaTiles.com</title>
+  <link rel="stylesheet" href="partik.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">🪨 JagdambaTiles.com</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="order.html">Order</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="order-section">
+    <h2>Place Your Order</h2>
+    <form id="orderForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <select id="product" required>
+        <option value="">--Select Tile Type--</option>
+        <option value="Wall Tiles">Wall Tiles</option>
+        <option value="Floor Tiles">Floor Tiles</option>
+        <option value="Vitrified Tiles">Vitrified Tiles</option>
+        <option value="Ceramic Tiles">Ceramic Tiles</option>
+        <option value="GVT Tiles">GVT Tiles</option>
+        <option value="Double Charge Tiles">Double Charge Tiles</option>
+        <option value="Granite">Granite</option>
+      </select>
+      <input type="number" id="quantity" placeholder="Quantity (Sq Ft)" required min="1" />
+      <textarea id="address" rows="3" placeholder="Delivery Address" required></textarea>
+      <button type="submit">Submit Order</button>
+    </form>
+    <div id="orderConfirmation" style="display:none; margin-top:10px; color:green;">
+      ✅ Thank you! Your order has been placed successfully.
+    </div>
+  </section>
+
+  <script>
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const order = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value,
+        product: document.getElementById("product").value,
+        quantity: document.getElementById("quantity").value,
+        address: document.getElementById("address").value
+      };
+
+      fetch("http://localhost:3000/send-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+      })
+      .then(res => res.json())
+      .then(response => {
+        if (response.success) {
+          document.getElementById("orderConfirmation").style.display = "block";
+          document.getElementById("orderForm").reset();
+        } else {
+          alert("Failed to place order.");
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Server error.");
+      });
+    });
+  </script>
+</body>
+</html>

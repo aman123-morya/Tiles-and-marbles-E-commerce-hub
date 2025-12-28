@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Floor Tiles | JagdambaTiles.com</title>
+  <link rel="stylesheet" href="partik.css" />
+  <style>
+    /* BASIC STYLES */
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f9f9f9; margin: 0; padding: 0; }
+    .navbar { background: #1e293b; padding: 1rem 2rem; display: flex; justify-content: space-between; color: white; }
+    .nav-links a { color: white; margin: 0 0.75rem; text-decoration: none; }
+    .products-section h2 { text-align: center; color: #1e293b; margin: 2rem 0; }
+    
+    /* GRID & CARD */
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 2rem; justify-items: center; }
+    .product-card { background: white; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); padding: 1rem; text-align: center; transition: transform 0.4s, box-shadow 0.4s; perspective: 1000px; }
+    .product-card:hover { transform: rotateY(8deg) scale(1.02); box-shadow: 0 12px 30px rgba(0,0,0,0.2); cursor: pointer; }
+    .product-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; transition: transform 0.3s; }
+    .product-card:hover img { transform: scale(1.05) rotateX(5deg); }
+    .product-card input[type="number"] { width: 100%; padding:0.4rem; margin:0.5rem 0; border-radius:6px; border:1px solid #ccc; }
+    .product-details { text-align:left; font-size:0.9rem; margin-top:0.5rem; }
+    
+    /* ORDER SUMMARY */
+    .order-summary { max-width:800px; margin:2rem auto; padding:2rem; background:white; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.1); }
+    .order-summary h3 { text-align:center; color:#1e293b; }
+    .order-item { display:flex; justify-content:space-between; margin:0.5rem 0; font-size:1rem; }
+    .order-total { text-align:right; font-size:1.1rem; font-weight:bold; color:#1e293b; }
+    #submitOrderForm input, #submitOrderForm textarea { width:100%; padding:0.6rem; margin:0.5rem 0; border:1px solid #ccc; border-radius:6px; }
+    .calculate-btn { background:#1e293b; color:white; border:none; padding:0.75rem 1.5rem; font-size:1rem; border-radius:8px; cursor:pointer; transition:background 0.3s; }
+    .calculate-btn:hover { background:#111827; }
+    footer { background:#1e293b; color:white; text-align:center; padding:1rem; margin-top:3rem; }
+    
+    /* MODAL LIGHTBOX */
+    .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; z-index:1000; }
+    .modal-content { position:relative; max-width:800px; width:90%; background:#fff; border-radius:12px; overflow:hidden; }
+    .carousel-slide { display:flex; transition:transform 0.5s ease; }
+    .carousel-slide img { width:100%; height:auto; flex-shrink:0; }
+    .modal-close, .modal-prev, .modal-next { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.5); border:none; color:white; font-size:2rem; padding:0.2rem 0.6rem; cursor:pointer; }
+    .modal-close { top:1rem; right:1rem; transform:none; font-size:1.5rem; }
+    .modal-prev { left:0.5rem; }
+    .modal-next { right:0.5rem; }
+    
+    /* RESPONSIVE */
+    @media(max-width:900px){ .product-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:600px){ .product-grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="brand">🪨 JagdambaTiles.com</div>
+    <nav class="nav-links">
+      <a href="#">Home</a><a href="#">Products</a><a href="#">Order</a><a href="#">About</a><a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- PRODUCTS GRID -->
+  <section class="products-section">
+    <h2>Floor Tile Varieties</h2>
+    <div class="product-grid" id="productList"></div>
+  </section>
+
+  <!-- ORDER SUMMARY -->
+  <section class="order-summary">
+    <h3>🧾 Order Summary</h3>
+    <div class="order-items" id="orderItems"></div>
+    <div class="order-total">Total: ₹<span id="totalCost">0</span></div>
+    <div class="order-total">Discount (10% if all): ₹<span id="discount">0</span></div>
+    <div class="order-total">Final Total: ₹<span id="finalTotal">0</span></div>
+
+    <form id="submitOrderForm">
+      <input type="text" id="custName" placeholder="Full Name" required>
+      <input type="tel" id="custPhone" placeholder="Phone" required>
+      <input type="email" id="custEmail" placeholder="Email" required>
+      <textarea id="custAddress" placeholder="Delivery Address" rows="4" required></textarea>
+      <button type="submit" class="calculate-btn">Place Order</button>
+    </form>
+  </section>
+
+  <footer>&copy; 2025 JagdambaTiles.com. All rights reserved.</footer>
+
+  <!-- MODAL LIGHTBOX -->
+  <div class="modal" id="imageModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="carousel-slide" id="carouselSlide"></div>
+      <button class="modal-prev" id="modalPrev">&#10094;</button>
+      <button class="modal-next" id="modalNext">&#10095;</button>
+    </div>
+  </div>
+
+  <script>
+    // PRODUCT DATA WITH MULTI-ANGLE SET
+    const products = [
+      { id:1, name:"Anti-Slip Stone Finish Tile", price:38, images:["https://www.hansetile.com/Content/uploads/2023321907/2023090517241935402d6414cd4e94a709d176cbaac519.webp","https://whytile.com/wp-content/uploads/2023/08/image49.jpg"], usage:"Bathroom, balconies", feedback:"Great grip – Ravi", suggestion:"Ideal for moisture." },
+      { id:2, name:"Matt Finish Floor Tile", price:42, images:["https://www.shutterstock.com/shutterstock/photos/2573403493/display_1500/stock-photo-indoor-photo-of-very-low-angle-shot-of-white-reflective-and-clean-tiles-floor-living-room-eye-2573403493.jpg","https://www.shutterstock.com/shutterstock/photos/2573340349/display_1500/stock-photo-indoor-photo-of-low-angle-shot-of-white-and-shinny-floor-tiles-2573340349.jpg","https://www.shutterstock.com/shutterstock/photos/2572588887/display_1500/stock-photo-beautiful-ceramics-and-very-natural-2572588887.jpg"], usage:"Living room, bedrooms", feedback:"Easy to maintain – Meena", suggestion:"Avoid harsh cleaners." },
+      /* Add entries 3–12 similarly */
+    ];
+
+    const productList = document.getElementById('productList');
+    products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img src="${p.images[0]}" alt="${p.name}" data-id="${p.id}">
+        <h3>${p.name}</h3><p>₹${p.price}/sq.ft</p>
+        <input type="number" id="qty-${p.id}" min="0" placeholder="Sq ft">
+        <div class="product-details">
+          <h4>🏠 Usage:</h4><p>${p.usage}</p>
+          <h4>🌟 Feedback:</h4><p>${p.feedback}</p>
+          <h4>💬 Suggestion:</h4><p>${p.suggestion}</p>
+        </div>`;
+      productList.appendChild(card);
+    });
+
+    // MODAL & CAROUSEL LOGIC
+    const modal = document.getElementById('imageModal');
+    const slide = document.getElementById('carouselSlide');
+    let currentIndex=0, currentImages=[];
+
+    productList.addEventListener('click', e => {
+      if(e.target.tagName==='IMG'){
+        const id = +e.target.dataset.id;
+        const product = products.find(x=>x.id===id);
+        currentImages = product.images;
+        currentIndex = 0;
+        populateSlides();
+        openModal();
+      }
+    });
+
+    function populateSlides(){
+      slide.innerHTML = currentImages.map(src => `<img src="${src}">`).join('');
+      slide.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+    function openModal(){ modal.style.display='flex'; }
+    document.getElementById('modalClose').onclick = () => modal.style.display='none';
+    document.getElementById('modalPrev').onclick = () => {
+      currentIndex = (currentIndex-1+currentImages.length)%currentImages.length;
+      slide.style.transform = `translateX(-${currentIndex * 100}%)`;
+    };
+    document.getElementById('modalNext').onclick = () => {
+      currentIndex = (currentIndex+1)%currentImages.length;
+      slide.style.transform = `translateX(-${currentIndex * 100}%)`;
+    };
+    window.addEventListener('click', e => { if(e.target===modal) modal.style.display='none'; });
+
+    // ORDER CALCULATION
+    function calculateTotal(){
+      let total=0, sel=0;
+      const itemsContainer = document.getElementById('orderItems');
+      itemsContainer.innerHTML = '';
+      products.forEach(p=>{
+        const qty = parseInt(document.getElementById(`qty-${p.id}`).value) || 0;
+        if(qty>0){
+          const cost = qty * p.price;
+          total += cost; sel++;
+          const item = document.createElement('div');
+          item.className = 'order-item';
+          item.innerHTML = `${p.name} × ${qty} <span>₹${cost}</span>`;
+          itemsContainer.appendChild(item);
+        }
+      });
+      const discount = sel === products.length ? total * 0.1 : 0;
+      document.getElementById('totalCost').textContent = total;
+      document.getElementById('discount').textContent = discount;
+      document.getElementById('finalTotal').textContent = total - discount;
+      return { total, discount, finalTotal: total - discount };
+    }
+    document.getElementById('submitOrderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const { total, discount, finalTotal } = calculateTotal();
+      const orderData = {
+        name: document.getElementById('custName').value,
+        phone:document.getElementById('custPhone').value,
+        email:document.getElementById('custEmail').value,
+        address:document.getElementById('custAddress').value,
+        total, discount, finalTotal
+      };
+      // send `orderData` to server
+      alert('Order ready to submit:\n' + JSON.stringify(orderData, null, 2));
+    });
+  </script>
+</body>
+</html>

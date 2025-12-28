@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vitrified Tiles | JagdambaTiles.com</title>
+  <link rel="stylesheet" href="partik.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      background: #6d28d9;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+    .nav-links a {
+      color: white;
+      margin: 0 0.75rem;
+      text-decoration: none;
+    }
+    .products-section h2 {
+      text-align: center;
+      color: #6d28d9;
+      margin-top: 2rem;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 1rem;
+      text-align: center;
+    }
+    .product-card img {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+    .product-card input[type="number"] {
+      width: 100%;
+      padding: 0.4rem;
+      margin-top: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .product-details {
+      text-align: left;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .order-summary {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .order-summary h3 {
+      text-align: center;
+      color: #6d28d9;
+    }
+    .order-items {
+      margin-bottom: 1rem;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.5rem 0;
+      font-size: 1rem;
+    }
+    .order-total {
+      text-align: right;
+      font-weight: bold;
+      color: #6d28d9;
+      font-size: 1.1rem;
+    }
+    #submitOrderForm input, #submitOrderForm textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .calculate-btn {
+      background: #7c3aed;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .calculate-btn:hover {
+      background: #5b21b6;
+    }
+    footer {
+      background: #6d28d9;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">🪨 JagdambaTiles.com</div>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="order.html">Order</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="products-section">
+  <h2>Vitrified Tile Collection – High Strength</h2>
+  <div class="product-grid" id="productList"></div>
+</section>
+
+<section class="order-summary">
+  <h3>🧾 Order Summary</h3>
+  <div class="order-items" id="orderItems"></div>
+  <div class="order-total">Total: <span id="totalCost">₹0</span></div>
+  <div class="order-total">Discount (10% if all selected): <span id="discount">₹0</span></div>
+  <div class="order-total">Final Total: <span id="finalTotal">₹0</span></div>
+
+  <form id="submitOrderForm">
+    <input type="text" id="custName" placeholder="Your Full Name" required>
+    <input type="tel" id="custPhone" placeholder="Phone Number" required>
+    <input type="email" id="custEmail" placeholder="Email Address" required>
+    <textarea id="custAddress" placeholder="Complete Delivery Address" rows="4" required></textarea>
+    <button type="submit" class="calculate-btn">Place Order</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2025 JagdambaTiles.com. All rights reserved.</p>
+</footer>
+
+<script>
+  const products = [
+    {
+      id: 1,
+      name: "Glossy Vitrified Tile",
+      price: 75,
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN9QEU_PDgQss3EYjK2otxx23AR4c-_Ub3rQ&s",
+      usage: "Living rooms, corridors, malls",
+      feedback: "Excellent shine and toughness – Rahul",
+      suggestion: "Perfect with glass décor"
+    },
+    {
+      id: 2,
+      name: "Matt Vitrified Tile",
+      price: 72,
+      image: "https://www.ceramicplanet.in/assets/images/products/9f238-vitrified-floor-tiles-1.jpg",
+      usage: "Modern bedrooms and offices",
+      feedback: "Subtle and clean finish – Payal",
+      suggestion: "Goes well with neutral walls"
+    },
+    {
+      id: 3,
+      name: "Double Loaded Vitrified Tile",
+      price: 85,
+      image: "https://5.imimg.com/data5/SELLER/Default/2021/8/PM/ID/ZT/129315211/double-charge-vitrified-tile.jpg",
+      usage: "High-traffic areas like hospitals",
+      feedback: "Very durable and elegant – Deepak",
+      suggestion: "Use with light grout color"
+    },
+    {
+      id: 4,
+      name: "Digital Vitrified Tile",
+      price: 88,
+      image: "https://static.wixstatic.com/media/5cfd67_50f9f5fdb6b64e84a8d1f95d01908d82~mv2.jpg/v1/fill/w_640,h_480,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/vitrified-floor-tiles.jpg",
+      usage: "Modern kitchens and showrooms",
+      feedback: "Classy look with low maintenance – Simran",
+      suggestion: "Choose contrasting grout"
+    }
+  ];
+
+  const productList = document.getElementById("productList");
+  products.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <img src="${product.image}" alt="${product.name}">
+      <h3>${product.name}</h3>
+      <p>₹${product.price}/sq.ft | 2x2 ft</p>
+      <label>Quantity (Sq Ft): <input type="number" min="0" id="qty-${product.id}" value="0"></label>
+      <div class="product-details">
+        <h4>🧱 Quality:</h4>
+        <ul><li>Stain Resistant, High Strength, Anti-Skid, Gloss/Matt Options</li></ul>
+        <h4>🏠 Usage:</h4>
+        <p>${product.usage}</p>
+        <h4>🌟 Feedback:</h4>
+        <p>${product.feedback}</p>
+        <h4>💬 Suggestion:</h4>
+        <p>${product.suggestion}</p>
+      </div>
+    `;
+    productList.appendChild(card);
+  });
+
+  function calculateTotal() {
+    let total = 0;
+    let selectedCount = 0;
+    const orderItems = [];
+    const orderItemsContainer = document.getElementById("orderItems");
+    orderItemsContainer.innerHTML = "";
+
+    products.forEach(product => {
+      const qty = parseInt(document.getElementById(`qty-${product.id}`).value) || 0;
+      if (qty > 0) {
+        const cost = qty * product.price;
+        total += cost;
+        selectedCount++;
+        orderItems.push({ product: product.name, quantity: qty, cost });
+
+        const item = document.createElement("div");
+        item.className = "order-item";
+        item.innerHTML = `<span>${product.name} × ${qty}</span><span>₹${cost}</span>`;
+        orderItemsContainer.appendChild(item);
+      }
+    });
+
+    let discount = selectedCount === products.length ? total * 0.10 : 0;
+    let final = total - discount;
+
+    document.getElementById("totalCost").textContent = `₹${total}`;
+    document.getElementById("discount").textContent = `₹${discount}`;
+    document.getElementById("finalTotal").textContent = `₹${final}`;
+
+    return { orderItems, total, discount, finalTotal: final };
+  }
+
+  document.getElementById("submitOrderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const { orderItems, total, discount, finalTotal } = calculateTotal();
+    const order = {
+      name: document.getElementById("custName").value,
+      phone: document.getElementById("custPhone").value,
+      email: document.getElementById("custEmail").value,
+      address: document.getElementById("custAddress").value,
+      items: orderItems,
+      total,
+      discount,
+      finalTotal
+    };
+
+    fetch("http://localhost:3000/send-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order)
+    })
+      .then(res => res.json())
+      .then(response => {
+        if (response.success) {
+          alert("Order placed successfully!");
+          document.getElementById("submitOrderForm").reset();
+        } else {
+          alert("Order failed. Try again.");
+        }
+      })
+      .catch(() => alert("Server error. Try later."));
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ceramic Tiles | JagdambaTiles.com</title>
+  <link rel="stylesheet" href="partik.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      background: #3e2723;
+      padding: 1rem 2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-links a {
+      color: white;
+      margin: 0 0.8rem;
+      text-decoration: none;
+    }
+    .products-section h2 {
+      text-align: center;
+      margin-top: 2rem;
+      color: #3e2723;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 1rem;
+      text-align: center;
+    }
+    .product-card img {
+      max-width: 100%;
+      border-radius: 10px;
+      height: 180px;
+      object-fit: cover;
+    }
+    .product-card input[type="number"] {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .product-details {
+      text-align: left;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .order-summary {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .order-summary h3 {
+      text-align: center;
+      color: #3e2723;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.5rem 0;
+    }
+    .order-total {
+      text-align: right;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #3e2723;
+    }
+    #submitOrderForm input, #submitOrderForm textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .calculate-btn {
+      background-color: #795548;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .calculate-btn:hover {
+      background-color: #5d4037;
+    }
+    footer {
+      background: #3e2723;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">🪨 JagdambaTiles.com</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="order.html">Order</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="products-section">
+    <h2>Ceramic Tiles (Rustic Look)</h2>
+    <div class="product-grid" id="productList"></div>
+  </section>
+
+  <section class="order-summary">
+    <h3>🧾 Order Summary</h3>
+    <div id="orderItems"></div>
+    <div class="order-total">Total: <span id="totalCost">₹0</span></div>
+    <div class="order-total">Discount (10% if all selected): <span id="discount">₹0</span></div>
+    <div class="order-total">Final Total: <span id="finalTotal">₹0</span></div>
+
+    <form id="submitOrderForm">
+      <input type="text" id="custName" placeholder="Your Full Name" required>
+      <input type="tel" id="custPhone" placeholder="Phone Number" required>
+      <input type="email" id="custEmail" placeholder="Email Address" required>
+      <textarea id="custAddress" placeholder="Complete Delivery Address" rows="4" required></textarea>
+      <button type="submit" class="calculate-btn">Place Order</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 JagdambaTiles.com. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Rustic Beige Ceramic",
+        price: 36,
+        image: "https://5.imimg.com/data5/SELLER/Default/2023/8/336585317/BI/VI/GO/181182507/ceramic-wall-tiles-500x500.jpg",
+        usage: "Living Room, Gallery Wall",
+        feedback: "Earthy texture and modern appeal – Meena",
+        suggestion: "Pair with minimal décor"
+      },
+      {
+        id: 2,
+        name: "Stone Texture Ceramic",
+        price: 40,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3q4CyW5J52vYoyY-T8PX-nnsYYTXKslN4BQ&usqp=CAU",
+        usage: "Corridors and entrances",
+        feedback: "Looks natural and strong – Ranjit",
+        suggestion: "Use in semi-outdoor areas"
+      },
+      {
+        id: 3,
+        name: "Vintage Rustic Brown",
+        price: 38,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT1pJpsU45vPReNwr4lX5gMReE3sVEmHTBEQ&usqp=CAU",
+        usage: "Balconies, wall paneling",
+        feedback: "Gives an antique charm – Shruti",
+        suggestion: "Use spot lights for effect"
+      }
+    ];
+
+    const productList = document.getElementById("productList");
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>₹${product.price}/sq.ft</p>
+        <label>Quantity (Sq Ft): <input type="number" min="0" id="qty-${product.id}" value="0"></label>
+        <div class="product-details">
+          <h4>🧱 Quality:</h4>
+          <ul><li>Anti-skid, Eco-friendly, Matt Texture, Rustic Look</li></ul>
+          <h4>🏠 Usage:</h4>
+          <p>${product.usage}</p>
+          <h4>🌟 Feedback:</h4>
+          <p>${product.feedback}</p>
+          <h4>💬 Suggestion:</h4>
+          <p>${product.suggestion}</p>
+        </div>
+      `;
+      productList.appendChild(card);
+    });
+
+    function calculateTotal() {
+      let total = 0;
+      let selectedCount = 0;
+      const orderItems = [];
+      const orderItemsContainer = document.getElementById("orderItems");
+      orderItemsContainer.innerHTML = "";
+
+      products.forEach(product => {
+        const qty = parseInt(document.getElementById(`qty-${product.id}`).value) || 0;
+        if (qty > 0) {
+          const cost = qty * product.price;
+          total += cost;
+          selectedCount++;
+          orderItems.push({ product: product.name, quantity: qty, cost });
+
+          const item = document.createElement("div");
+          item.className = "order-item";
+          item.innerHTML = `<span>${product.name} × ${qty}</span><span>₹${cost}</span>`;
+          orderItemsContainer.appendChild(item);
+        }
+      });
+
+      let discount = selectedCount === products.length ? total * 0.10 : 0;
+      let final = total - discount;
+
+      document.getElementById("totalCost").textContent = `₹${total}`;
+      document.getElementById("discount").textContent = `₹${discount}`;
+      document.getElementById("finalTotal").textContent = `₹${final}`;
+
+      return { orderItems, total, discount, finalTotal: final };
+    }
+
+    document.getElementById("submitOrderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const { orderItems, total, discount, finalTotal } = calculateTotal();
+      const order = {
+        name: document.getElementById("custName").value,
+        phone: document.getElementById("custPhone").value,
+        email: document.getElementById("custEmail").value,
+        address: document.getElementById("custAddress").value,
+        items: orderItems,
+        total,
+        discount,
+        finalTotal
+      };
+
+      fetch("http://localhost:3000/send-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+      })
+        .then(res => res.json())
+        .then(response => {
+          if (response.success) {
+            alert("Order placed successfully!");
+            document.getElementById("submitOrderForm").reset();
+          } else {
+            alert("Order failed. Try again.");
+          }
+        })
+        .catch(() => alert("Server error. Try later."));
+    });
+  </script>
+</body>
+</html>

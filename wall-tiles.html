@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wall Tiles | JagdambaTiles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#8ac0f7}
+header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#f88888;padding:1rem 2rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding:2rem}
+.card{background:#f3ec87;padding:1rem;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,.15);transition:.3s}
+.card:hover{transform:scale(1.04)}
+.card img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+input,textarea,button{width:80%;padding:.6rem;margin:.4rem 0}
+button{background:#1e293b;color:#fd2d09;border:none;border-radius:8px;font-size:1rem;cursor:pointer}
+button:hover{background:#0f172a}
+.summary{background:#f7ec25;margin:2rem auto;padding:2rem;max-width:600px;border: radius 12px;}
+.order-item{display:flex;justify-content:space-between}
+.total{text-align:right;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🪨 JagdambaTiles – Wall Tiles</h2>
+</header>
+
+<section class="grid" id="grid"></section>
+
+<section class="summary">
+<h3>🧾 Order Summary</h3>
+<div id="items"></div>
+<p class="total">Total ₹<span id="total">0</span></p>
+<p class="total">Discount ₹<span id="discount">0</span></p>
+<p class="total">Final ₹<span id="final">0</span></p>
+
+<form id="form">
+<input id="name" placeholder="Name" required>
+<input id="phone" placeholder="Phone" required>
+<input id="email" placeholder="Email" required>
+<textarea id="address" placeholder="Address" required></textarea>
+<button>Place Order</button>
+</form>
+</section>
+
+<script>
+const products=[
+{id:1,name:"Royal White Marble",price:55,img:"https://i.ytimg.com/vi/2eTDeHxTsQE/maxresdefault.jpg"},
+{id:2,name:"Sand Brown Texture",price:60,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoobjD6-ygeO-3ursL-FAdHzXRHcFI4borbQ&s"},
+{id:3,name:"Sand Brown Texture",price:60,img:"https://www.hrjohnsonindia.com/assets/images/blog/teak-lumber-b.jpg"},
+{id:4,name:"Sand Brown Texture",price:60,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDoxvAAFNVJAEFlcIq0wK0T4TK1Qstgccn6w&s"},
+{id:5,name:"Sand Brown Texture",price:60,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMZJV7IBZ3QVbjHMpnjDMh68DtUeWMHdhcrA&s"},
+{id:6,name:"Sand Brown Texture",price:60,img:"https://d3joggurz1vobr.cloudfront.net/category/734c293c-0d35-4a9f-8ac8-636f9d3ac5bb-1693215319762.jpeg"},
+{id:7,name:"Sand Brown Texture",price:60,img:"https://materialdepot-images-hbh2cjbvbtfmanhx.z02.azurefd.net/V001499/floral-wall-tile-jewel-golden-daffodil-4-ft-x-2-ft-vitrified-finish-9-mm-studio-ceramic-tile/floral-wall-tile-jewel-golden-daffodil-4-ft-x-2-ft-vitrified-finish-9-mm/3.png?width=500"},
+{id:8,name:"Sand Brown Texture",price:60,img:"https://materialdepot-images-hbh2cjbvbtfmanhx.z02.azurefd.net/V000530/marble-wall-tile-soul-bianco-2-ft-x-4-ft-vitrified-glossy-finish-9-mm-6-random-design/tl-05461-d-geometric-wall-tile-soul-nero-decor-2-ft-x-4-ft-vitrified-high-gloss-finish-9-mm/10.jpg?width=600"},
+{id:9,name:"Sand Brown Texture",price:60,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBajfUeQDbuV49SU__fJus2mUBzN_r_iK9yA&s"},
+{id:10,name:"Sand Brown Texture",price:60,img:"https://www.hrjohnsonindia.com/assets/images/blog/interior-living-room-three-d-illustration.jpg"},
+{id:11,name:"Sand Brown Texture",price:60,img:"https://media.designcafe.com/wp-content/uploads/2020/01/21004247/tiles-design-for-living-room-wall-for-your-home.jpg"},
+{id:12,name:"Sand Brown Texture",price:60,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ310i3JcpsRPkxuxOVFJcbK0PoWE7TuU-CWw&s"},
+{id:13,name:"Sand Brown Texture",price:60,img:"https://simpolo-web.s3.ap-south-1.amazonaws.com/uploads/media/blogs/oxidize-smoke.jpg"},
+{id:14,name:"Sand Brown Texture",price:60,img:"https://media.designcafe.com/wp-content/uploads/2020/01/21004252/wall-tiles-for-living-room-price-for-your-home.jpg"},
+{id:15,name:"Sand Brown Texture",price:60,img:"https://s3-blog.homelane.com/design-ideas/wp-content/uploads/2025/09/09063936/wooden-wall-tiles-design-for-living-room-1024x768.png"},
+{id:16,name:"Sand Brown Texture",price:60,img:"https://buildingandinteriors.com/wp-content/uploads/2022/07/Somany-Wall-tiles-1.webp"},
+{id:18,name:"Sand Brown Texture",price:60,img:"https://www.hrjohnsonindia.com/assets/images/blog/beautiful-bathroom-floor-wall-tiles-design.jpg"},
+{id:20,name:"Sand Brown Texture",price:60,img:"https://server.orientbell.com/media/catalog/product/o/h/ohg_sea_fish_bottom_hl.jpg"}
+
+];
+
+const grid=document.getElementById("grid");
+products.forEach(p=>{
+grid.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}/SqFt</p>
+<input type="number" min="0" placeholder="Enter SqFt" id="q-${p.id}">
+</div>`;
+});
+
+// 🔥 AUTO CALCULATE FUNCTION
+function calculate(){
+let total=0,items=[];
+products.forEach(p=>{
+let q=+document.getElementById(`q-${p.id}`).value||0;
+if(q>0){
+let cost=q*p.price;
+total+=cost;
+items.push({product:p.name,quantity:q,cost});
+}
+});
+let discount=total>1000?total*0.05:0;
+document.getElementById("items").innerHTML=
+items.map(i=>`<div class="order-item">${i.product} × ${i.quantity}<span>₹${i.cost}</span></div>`).join("");
+document.getElementById("total").innerText=total;
+document.getElementById("discount").innerText=discount;
+document.getElementById("final").innerText=total-discount;
+return {items,total,discount,finalTotal:total-discount};
+}
+
+// 🔥 AUTO CALCULATE ON INPUT
+document.addEventListener("input", calculate);
+
+// 🔥 SUBMIT ORDER
+document.getElementById("form").onsubmit=async e=>{
+e.preventDefault();
+const data=calculate();
+const body={
+name:name.value,
+phone:phone.value,
+email:email.value,
+address:address.value,
+...data
+};
+const res=await fetch("http://localhost:3000/send-order",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(body)
+});
+alert(res.ok?"✅ Order Sent":"❌ Order Failed");
+};
+</script>
+
+</body>
+</html>

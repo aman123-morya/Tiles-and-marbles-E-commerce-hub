@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Tiles | JagdambaTiles.com</title>
+  <link rel="stylesheet" href="partik.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f4f7f9;
+      color: #333;
+    }
+
+    .navbar {
+      background: #1e293b;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .navbar .brand {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      margin: 0 1rem;
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #facc15;
+    }
+
+    .products-section {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .products-section h2 {
+      font-size: 2.4rem;
+      margin-bottom: 2rem;
+      color: #1e293b;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 1rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .product-card h3 {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+      color: #004d40;
+    }
+
+    .product-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    footer {
+      margin-top: 3rem;
+      background: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">🪨 JagdambaTiles.com</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="products-section">
+    <h2>Our Tiles Collection</h2>
+    <div class="product-grid">
+      <a class="product-card" href="wall-tiles.html">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUfXni5nQlSMEvojYpjHCbnroLDkAuk0UAhA&s" alt="Wall Tile">
+        <h3>Wall Tile</h3>
+        <p>Glossy Finish</p>
+      </a>
+      <a class="product-card" href="floor-tiles.html">
+        <img src="https://5.imimg.com/data5/JO/YR/LI/SELLER-88561390/ceramic-anti-skid-parking-floor-tiles.jpg" alt="Floor Tile">
+        <h3>Floor Tile</h3>
+        <p>Anti-Slip</p>
+      </a>
+      <a class="product-card" href="vitrified-tiles.html">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN9QEU_PDgQss3EYjK2otxx23AR4c-_Ub3rQ&s" alt="Vitrified">
+        <h3>Vitrified Tile</h3>
+        <p>High Strength</p>
+      </a>
+      <a class="product-card" href="ceramic-tiles.html">
+        <img src="https://suncoretiles.com/wp-content/uploads/2024/01/MATRIX-ARMY-GREEN-min.jpg" alt="Ceramic">
+        <h3>Ceramic Tile</h3>
+        <p>Rustic Look</p>
+      </a>
+      <a class="product-card" href="double-charge-tiles.html">
+        <img src="https://5.imimg.com/data5/SELLER/Default/2020/10/FJ/RP/LX/7713730/double-charged-vitrified-tiles-500x500.jpg" alt="Double Charge">
+        <h3>Double Charge Tile</h3>
+        <p>Strong & Durable</p>
+      </a>
+      <a class="product-card" href="gvt-tiles.html">
+        <img src="https://images.orientbell.com/media/catalog/product/p/g/pgvt_statuario_marble_living_room_60x120_cm_2_.jpg" alt="GVT">
+        <h3>GVT Tile</h3>
+        <p>Marble Look</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 JagdambaTiles.com. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

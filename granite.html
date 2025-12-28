@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Granite | JagdambaTiles.com</title>
+  <link rel="stylesheet" href="partik.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">🪨 JagdambaTiles.com</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="order.html">Order</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="products-section">
+    <h2>Granite Varieties</h2>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="https://5.imimg.com/data5/SELLER/Default/2022/11/GF/DP/NL/126094188/sapphire-blue-granite.jpg" alt="Sapphire Blue Granite">
+        <h3>Sapphire Blue Granite</h3>
+        <p>₹110/sq.ft | 600x300 mm</p>
+        <button onclick="toggleDetails('details1')">More Details</button>
+        <div class="product-details" id="details1" style="display:none;">
+          <h4>🧱 Product Quality:</h4>
+          <ul>
+            <li>100% Natural Stone</li>
+            <li>Glossy Polished Surface</li>
+            <li>Extreme Durability</li>
+            <li>Weather Resistant</li>
+          </ul>
+
+          <h4>🏠 Suggested Use:</h4>
+          <p>Ideal for kitchen countertops, stairs, floors, and outdoor wall cladding.</p>
+
+          <h4>🌟 Customer Feedback:</h4>
+          <ul>
+            <li>"Looks luxurious and doesn’t stain easily." – Kiran Shah</li>
+            <li>"Feels cold and strong, perfect for counters." – Tanvi Roy</li>
+          </ul>
+
+          <h4>💬 Critique & Suggestion:</h4>
+          <p>Use sealant to avoid long-term absorption issues. Not recommended in areas needing softer surface underfoot.</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://www.hmgstones.com/storage/products/November2020/wrN6VAK2K7OjPgYeNTpR.jpg" alt="Black Galaxy Granite">
+        <h3>Black Galaxy Granite</h3>
+        <p>₹140/sq.ft | 600x600 mm</p>
+        <button onclick="toggleDetails('details2')">More Details</button>
+        <div class="product-details" id="details2" style="display:none;">
+          <h4>🧱 Product Quality:</h4>
+          <ul>
+            <li>Sparkling Golden Dots</li>
+            <li>Heat Resistant Surface</li>
+            <li>Strong Load-Bearing</li>
+            <li>Scratch Resistant</li>
+          </ul>
+
+          <h4>🏠 Suggested Use:</h4>
+          <p>Ideal for tabletops, exterior cladding, vanity tops, and commercial lobbies.</p>
+
+          <h4>🌟 Customer Feedback:</h4>
+          <ul>
+            <li>"Great shine and sturdy for my kitchen!" – Ramesh G.</li>
+            <li>"Feels premium and unique texture." – Mansi Vaidya</li>
+          </ul>
+
+          <h4>💬 Critique & Suggestion:</h4>
+          <p>Pair with white interiors for contrast. Requires occasional polishing for showroom shine.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 JagdambaTiles.com. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleDetails(id) {
+      const detail = document.getElementById(id);
+      detail.style.display = detail.style.display === "none" ? "block" : "none";
+    }
+  </script>
+</body>
+</html>
